@@ -1,8 +1,9 @@
+import { DChart } from './dashboard-chart';
 import { Component, OnInit, computed, inject, input, model, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ChartConfiguration } from 'chart.js';
-import { COLORS, DChart, Dash, HttpEventType, Auth, Toasts, baseOptions, errText, fmt, when } from './core';
+import { COLORS, Dash, HttpEventType, Auth, Toasts, baseOptions, errText, fmt, when } from './core';
 
 // ---------------------------------------------------------------- shared pieces
 @Component({

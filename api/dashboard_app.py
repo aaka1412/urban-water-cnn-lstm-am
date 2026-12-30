@@ -15,12 +15,14 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from api.main import app  # original app, untouched
 from dashboard import config, db
+from dashboard.hydroshare import router as hydroshare_router
 from dashboard.routes import model_unavailable_handler, router
 from dashboard.service import ModelUnavailable
 
 db.init_db()
 app.title = "Urban Water Consumption Prediction and Analytics System"
 app.include_router(router)
+app.include_router(hydroshare_router)
 app.add_exception_handler(ModelUnavailable, model_unavailable_handler)
 
 

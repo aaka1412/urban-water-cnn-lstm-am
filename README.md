@@ -1,16 +1,13 @@
 # Urban Water Consumption Prediction and Analytics System
 
-A web dashboard around the project's **existing, unchanged** CNN-LSTM-Attention forecasting models:
-analytics, dataset upload and validation, predictions, model comparison, validation checks, a derived
-confusion matrix, prediction history, CSV reports, the original rule-based chatbot, and a protected admin area.
+Start with [START_HERE.md](START_HERE.md) for the runnable project and [RESEARCH.md](RESEARCH.md)
+for the HydroShare methods and measured results. The daily model and Kharghar billing model
+use separate inputs, weights and evaluation protocols. The dashboard opens on HydroShare.
 
-> **Read this first - what the project can and cannot do** (details in `docs/MODEL_PRESERVATION_REPORT.md`)
-> - The data is **32 two-month Kharghar billing totals** (APR-MAY2021 to JUN-JLY2026). The unit is shown as **Units**; the project itself marks it as unconfirmed.
-> - There are **four neural variants** (LSTM, CNN-LSTM, LSTM-Attention, CNN-LSTM-Attention) and **two baselines**, not three models.
-> - Only **`cnn_lstm_attention` has saved weights**, so it is the only model that can predict new data. The other three have walk-forward evaluation results only.
-> - **No training/validation loss curves were ever saved**, so none are shown.
-> - The models are **regressors**. R-squared is negative for every model on the 8 test bills. The confusion matrix is a *derived* low/normal/high evaluation and is labelled that way.
-> - No model is trained, retrained or modified by the dashboard.
+## Kharghar billing workflow
+
+The billing workflow uses 32 two-month totals. Its deployed variant and training curves depend on
+the selected billing run. The following legacy instructions apply to that workflow.
 
 ## Dashboard features
 
@@ -31,14 +28,14 @@ confusion matrix, prediction history, CSV reports, the original rule-based chatb
 ## Project layout (new items marked +)
 
 ```
-api/main.py                  original FastAPI app (unchanged)
+api/main.py                  original FastAPI app
 api/dashboard_app.py       + entry point: wraps the original app and adds the dashboard API
 dashboard/                 + auth.py, config.py, db.py, routes.py, service.py, validation.py, create_admin.py
-src/water_forecast/          original model, data, training, inference code (unchanged)
-chatbot.py, predict.py, run_*.py   original scripts (unchanged)
-outputs/kharghar_*/          original trained runs (model.pt, scaler, metrics, predictions) (unchanged)
-data/                        original datasets (unchanged)
-frontend/src/app/app.*       original chatbot component (unchanged)
+src/water_forecast/          original model, data, training, inference code
+chatbot.py, predict.py, run_*.py   original scripts
+outputs/kharghar_*/          original trained runs (model.pt, scaler, metrics, predictions)
+data/                        original datasets
+frontend/src/app/app.*       original chatbot component
 frontend/src/app/dash/     + dashboard pages, services, styles
 tests/                       original tests + test_dashboard_api.py (new) + conftest.py (new)
 docs/                      + MODEL_PRESERVATION_REPORT.md, TESTING_REPORT.md, screenshots/, original_sha256_baseline.txt

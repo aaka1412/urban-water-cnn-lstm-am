@@ -8,7 +8,8 @@ export const dashRoutes: Routes = [
   {
     path: '', component: Shell, canActivate: [authGuard],
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'overview' },
+      { path: '', pathMatch: 'full', redirectTo: 'hydroshare' },
+      { path: 'hydroshare', loadComponent: () => import('./hydroshare').then((m) => m.HydroShare) },
       { path: 'overview', loadComponent: () => import('./pages-user').then((m) => m.Overview) },
       { path: 'upload', loadComponent: () => import('./pages-user').then((m) => m.Upload) },
       { path: 'analytics', loadComponent: () => import('./pages-user').then((m) => m.Analytics) },

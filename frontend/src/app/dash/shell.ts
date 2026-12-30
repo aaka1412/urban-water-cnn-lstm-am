@@ -59,11 +59,12 @@ export class Shell {
   auth = inject(Auth);
   open = signal(false);
   nav = [
-    { path: '/overview', label: 'Overview', icon: '▦' },
-    { path: '/upload', label: 'Upload Dataset', icon: '⬆' },
+    { path: '/hydroshare', label: 'HydroShare · Daily', icon: '≈' },
+    { path: '/overview', label: 'Kharghar overview', icon: '▦' },
+    { path: '/upload', label: 'Upload billing data', icon: '⬆' },
     { path: '/analytics', label: 'Water Consumption Analytics', icon: '📈' },
-    { path: '/predict', label: 'Make Prediction', icon: '🔮' },
-    { path: '/models', label: 'Model Comparison', icon: '⚖' },
+    { path: '/predict', label: 'Billing forecast', icon: '🔮' },
+    { path: '/models', label: 'Billing models', icon: '⚖' },
     { path: '/training', label: 'Training and Validation', icon: '🧪' },
     { path: '/confusion', label: 'Confusion Matrix', icon: '▤' },
     { path: '/history', label: 'Prediction History', icon: '🕘' },
@@ -118,7 +119,7 @@ export class Login {
       return;
     }
     this.auth.login(this.username, this.password, this.admin).subscribe({
-      next: () => { done(); this.router.navigateByUrl(this.admin ? '/admin' : '/overview'); },
+      next: () => { done(); this.router.navigateByUrl(this.admin ? '/admin' : '/hydroshare'); },
       error: (e) => { done(); this.error.set(errText(e)); },
     });
   }

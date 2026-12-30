@@ -1,8 +1,9 @@
+import { DChart } from './dashboard-chart';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ChartConfiguration } from 'chart.js';
-import { COLORS, DChart, Dash, baseOptions, errText, fmt, when } from './core';
+import { COLORS, Dash, baseOptions, errText, fmt, when } from './core';
 import { StatusChip } from './pages-user';
 
 const PALETTE = [COLORS.navy, COLORS.blue, COLORS.sky, COLORS.teal, COLORS.amber, COLORS.grey];

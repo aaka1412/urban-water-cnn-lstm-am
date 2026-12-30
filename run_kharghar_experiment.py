@@ -249,8 +249,17 @@ def main() -> None:
                                args.seed, horizon=args.horizon, season=6,
                                progress=lambda message: print("  " + message))
     scale = naive_scale(raw, first_test)
-    report = summarize(predictions, scale)
-    horizons = horizon_table(predictions, scale)
+    # Score the exact seed-averaged predictions displayed in the dashboard.
+    # Keep the separate average of per-seed scores to document variation.
+    seed_report = summarize(predictions, scale)
+    seed_report.to_csv(output / "per_seed_summary.csv", index=False)
+    grouped = predictions.groupby(
+        ["model", "type", "origin", "horizon", "target_index"], as_index=False
+    ).agg(actual=("actual", "first"), forecast=("forecast", "mean")).assign(run=0)
+    report = summarize(grouped, scale)
+    for column in ["runs", "mae_run_std"]:
+        report[column] = report["model"].map(seed_report.set_index("model")[column])
+    horizons = horizon_table(grouped, scale)
     report.to_csv(output / "metrics.csv", index=False)
     horizons.to_csv(output / "horizon_metrics.csv", index=False)
     wide = mean_forecasts(predictions)

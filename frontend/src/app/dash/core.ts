@@ -1,10 +1,8 @@
-import { Component, ElementRef, Injectable, OnDestroy, effect, inject, input, signal, viewChild } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpEvent, HttpEventType, HttpInterceptorFn } from '@angular/common/http';
 import { Router, CanActivateFn } from '@angular/router';
-import { Chart, ChartConfiguration, registerables } from 'chart.js';
 import { Observable, tap } from 'rxjs';
 
-Chart.register(...registerables);
 
 export const BASE = typeof window !== 'undefined' && window.location.port === '4200' ? 'http://localhost:8000/api' : '/api';
 const TOKEN_KEY = 'water_dash_token';
@@ -151,26 +149,4 @@ export function baseOptions(xTitle: string, yTitle: string, extra: any = {}): an
     },
     ...extra,
   };
-}
-
-@Component({
-  selector: 'd-chart',
-  standalone: true,
-  template: `<div class="d-chartbox" [style.height.px]="height()"><canvas #c role="img" [attr.aria-label]="label()"></canvas></div>`,
-})
-export class DChart implements OnDestroy {
-  config = input.required<ChartConfiguration>();
-  height = input(300);
-  label = input('Chart');
-  private canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('c');
-  private inst: Chart | null = null;
-  constructor() {
-    effect(() => {
-      const cfg = this.config();
-      const el = this.canvas().nativeElement;
-      this.inst?.destroy();
-      this.inst = new Chart(el, cfg);
-    });
-  }
-  ngOnDestroy() { this.inst?.destroy(); }
 }

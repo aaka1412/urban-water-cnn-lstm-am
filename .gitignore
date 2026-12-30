@@ -12,3 +12,4 @@ frontend/dist/
 frontend/.angular/
 frontend/node_modules/
 .env
+.water-venv/
