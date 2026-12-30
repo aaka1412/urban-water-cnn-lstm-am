@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { HttpClient, HttpErrorResponse, HttpEvent, HttpEventType, HttpInterceptorFn } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { Router, CanActivateFn } from '@angular/router';
-import { Observable, tap } from 'rxjs';
+import { tap } from 'rxjs';
 
 
 export const BASE = typeof window !== 'undefined' && window.location.port === '4200' ? 'http://localhost:8000/api' : '/api';
@@ -114,12 +114,6 @@ export class Dash {
   };
   post = <T = any>(path: string, body: unknown = {}) => this.http.post<T>(`${BASE}${path}`, body);
   patch = <T = any>(path: string, body: unknown) => this.http.patch<T>(`${BASE}${path}`, body);
-  del = <T = any>(path: string) => this.http.delete<T>(`${BASE}${path}`);
-  upload(file: File): Observable<HttpEvent<any>> {
-    const fd = new FormData();
-    fd.append('file', file, file.name);
-    return this.http.post(`${BASE}/datasets/upload`, fd, { reportProgress: true, observe: 'events' });
-  }
   /** Authenticated file download (fetches as blob so the Authorization header is sent). */
   download(path: string, filename: string, onError: (m: string) => void) {
     this.http.get(`${BASE}${path}`, { responseType: 'blob' }).subscribe({
@@ -134,7 +128,7 @@ export class Dash {
     });
   }
 }
-export { HttpEventType };
+
 
 // ----------------------------------------------------------------- chart
 export const COLORS = { blue: '#1565c0', sky: '#42a5f5', navy: '#0d3b66', teal: '#00897b', amber: '#f59e0b', red: '#d64545', grey: '#9aa7b5', green: '#2e9d62' };

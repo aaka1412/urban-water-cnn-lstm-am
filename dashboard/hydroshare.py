@@ -1,4 +1,4 @@
-"""Authenticated endpoints for the separate HydroShare daily model."""
+"""Authenticated endpoints for the HydroShare daily model."""
 
 from datetime import date, timedelta
 from functools import lru_cache
@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, FiniteFloat
 
 from . import auth, config
-from .service import py
+
 from water_forecast import hydro
 from water_forecast.hydro_report import metrics
 
@@ -51,14 +51,16 @@ def results(msa: str):
         raise HTTPException(404, "Unknown metropolitan area.")
     history = values[cities.index(msa), -10:]
     selected = frame[frame.msa == msa]
-    return py(
-        dict(
-            msa=msa,
-            rows=selected.assign(initial=selected[hydro.HYBRID]).to_dict("records"),
-            metrics=metrics(selected).to_dict("records"),
-            next=hydro.forecast(bundle, history, "2023-01-22"),
-            history=history.tolist(),
-        )
+    return dict(
+        msa=msa,
+        rows=selected.assign(initial=selected[hydro.HYBRID]).to_dict("records"),
+        metrics=metrics(selected)
+        .astype(object)
+        .where(lambda df: df.notna(), None)
+        .to_dict("records"),
+        series=values[cities.index(msa), :, 0].tolist(),
+        next=hydro.forecast(bundle, history, "2023-01-22"),
+        history=history.tolist(),
     )
 
 

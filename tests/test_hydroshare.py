@@ -3,7 +3,6 @@ import pandas as pd
 import pytest
 import torch
 from water_forecast import hydro as h
-from water_forecast.models import Forecaster
 
 
 def test_no_future_information():
@@ -52,8 +51,6 @@ def test_architecture(variant):
         torch.testing.assert_close(
             net.cnn(x.transpose(1, 2))[:, :, :5], net.cnn(z.transpose(1, 2))[:, :, :5]
         )
-    legacy = Forecaster(variant, 32, 16, 3, 0.2, 16)
-    assert legacy(torch.ones(3, 6, 1)).shape == (3,)
 
 
 def test_source_and_held_out_replay():
@@ -88,6 +85,10 @@ def test_daily_endpoints(client):
         assert len(names) == 39
         result = client.get(base + "results", params={"msa": names[0]}).json()
         assert len(result["rows"]) == 10
+        assert len(result["series"]) == 62
+        assert result["series"][-10:] == pytest.approx(
+            [r["actual"] for r in result["rows"]]
+        )
         for row in result["rows"]:
             assert row["initial"] + row["correction"] == pytest.approx(row["final"])
         assert client.get(base + "results?msa=invalid").status_code == 404

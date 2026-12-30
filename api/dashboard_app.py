@@ -1,29 +1,26 @@
-"""ASGI entry point for the dashboard.
+"""Serve the authenticated HydroShare dashboard and Angular build."""
 
-Wraps the ORIGINAL FastAPI app (api/main.py, unchanged) and adds the dashboard router, so the existing
-chatbot endpoints (/api/chat, /api/runs, ...) keep working exactly as before.
-
-  uvicorn api.dashboard_app:app --port 8000
-"""
-from __future__ import annotations
-
+import sys
 from pathlib import Path
-
-from fastapi import Request
+from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
-from starlette.exceptions import HTTPException as StarletteHTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
-from api.main import app  # original app, untouched
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from dashboard import config, db
 from dashboard.hydroshare import router as hydroshare_router
-from dashboard.routes import model_unavailable_handler, router
-from dashboard.service import ModelUnavailable
+from dashboard.routes import router
 
 db.init_db()
-app.title = "Urban Water Consumption Prediction and Analytics System"
+app = FastAPI(title="HydroShare daily water forecasts")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:4200", "http://127.0.0.1:4200"],
+    allow_methods=["GET", "PATCH", "POST"],
+    allow_headers=["Authorization", "Content-Type"],
+)
 app.include_router(router)
 app.include_router(hydroshare_router)
-app.add_exception_handler(ModelUnavailable, model_unavailable_handler)
 
 
 @app.middleware("http")
@@ -38,6 +35,7 @@ async def security_headers(request: Request, call_next):
 # Optional: serve the production Angular build from the same port (ng build -> frontend/dist/frontend/browser).
 DIST = config.ROOT / "frontend" / "dist" / "frontend" / "browser"
 if DIST.is_dir():
+
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):
         if path.startswith("api/"):

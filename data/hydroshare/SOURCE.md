@@ -15,4 +15,3 @@ The file service lists these checksums (MD5, for matching the source inventory).
 Our derived tables group the supplied series by metropolitan area and day.
 Only the two weather variables and the area and day keys are read from the workbook.
 The total series is a sample aggregate. It cannot establish the total use of an entire city.
-These data and the associated licence do not apply to the separate Kharghar project files.

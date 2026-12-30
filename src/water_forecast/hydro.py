@@ -70,9 +70,7 @@ def windows(values, start, weather_mean, weather_sd, group):
 
 
 def network(variant, group):
-    return Forecaster(
-        variant, 32, 16, 3, 0.2, 16, input_size=len(GROUPS[group]), daily=True
-    )
+    return Forecaster(variant, 32, 16, 3, 0.2, input_size=len(GROUPS[group]))
 
 
 def correct(raw, actual):

@@ -38,19 +38,35 @@ if not (env / "installed").exists():
         [str(python), "-m", "pip", "install", "-r", "requirements-dashboard.txt"]
     )
     (env / "installed").touch()
-if not (ROOT / "outputs/hydroshare/daily.pt").exists():
+output = ROOT / "outputs/hydroshare"
+if not all(
+    (output / filename).is_file()
+    for filename in (
+        "daily.pt",
+        "dashboard.csv",
+        "metrics.csv",
+        "predictions.csv",
+        "training.csv",
+        "summary.csv",
+        "alerts.csv",
+        "sensitivity.csv",
+    )
+):
     subprocess.check_call([str(python), "run_hydroshare.py", "--full"])
 print("Open http://127.0.0.1:8000 after startup. Press Ctrl+C to stop.", flush=True)
-subprocess.run(
-    [
-        str(python),
-        "-m",
-        "uvicorn",
-        "api.dashboard_app:app",
-        "--host",
-        "127.0.0.1",
-        "--port",
-        "8000",
-    ],
-    check=True,
-)
+try:
+    subprocess.run(
+        [
+            str(python),
+            "-m",
+            "uvicorn",
+            "api.dashboard_app:app",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8000",
+        ],
+        check=True,
+    )
+except KeyboardInterrupt:
+    pass

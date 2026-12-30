@@ -25,7 +25,7 @@ The uncorrected CNN-LSTM had the lowest average F3 error in both tests. The mand
 three-error adjustment increased error compared with the raw attention model in both
 tests. The dashboard keeps the corrected estimate as the final forecast and shows
 the initial estimate separately. These results do not establish that correction helps.
-The time span limits conclusions about annual patterns and transfer to Kharghar.
+The time span limits conclusions about annual patterns and transfer to other regions.
 
 ## Protocol
 
@@ -69,9 +69,3 @@ The time span limits conclusions about annual patterns and transfer to Kharghar.
   repeated evaluations, not 9,750 independent observations.
 * training.csv contains loss curves. alerts.csv and sensitivity.csv report actual
   alert counts and controlled changes separately. figures contains the plots.
-* The legacy Kharghar workflow reports scores for its averaged walk-forward forecasts
-  in metrics.csv. per_seed_summary.csv preserves averages of per-seed metrics.
-
-The original Git checkout did not track trained weights. The included billing
-checkpoint was regenerated from the original 32 aggregate bills. The two-trial,
-two-seed, 60-epoch-cap billing run selected CNN-LSTM. It is separate from HydroShare.
